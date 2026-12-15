@@ -19,3 +19,7 @@ Como se juega:
   El balón esta  arriba de la rampa 
   Pulsa Espacio para soltarlo. Baja rodando, rebota al caer al campo y tiene que llegar a la portería de la derecha
   En medio cuelga un defensa que se balancea y bloquea el paso cuando pasa por abajo, así que hay que soltar el balon en el momento justo. R reinicia. Al entrar en la portería aparece "¡GOL!".
+
+Para jugar yo cambio los archivos de banco por los de partido y esta
+
+Implementaría estas mecánicas en mi juego añadiendo obstáculos que colisionen con las letras haciéndolo así mas complejo

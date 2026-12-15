@@ -1,0 +1,192 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://partido.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Suelo"]
+size = Vector2(1040, 30)
+
+[sub_resource type="RectangleShape2D" id="Pared"]
+size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="Rampa"]
+size = Vector2(300, 14)
+
+[sub_resource type="PhysicsMaterial" id="MaterialBalon"]
+friction = 0.6
+bounce = 0.45
+
+[sub_resource type="CircleShape2D" id="Balon"]
+radius = 16.0
+
+[sub_resource type="PhysicsMaterial" id="MaterialValla"]
+friction = 0.05
+bounce = 0.0
+
+[sub_resource type="RectangleShape2D" id="Valla"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="Soporte"]
+size = Vector2(26, 18)
+
+[sub_resource type="RectangleShape2D" id="Defensa"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="Porteria"]
+size = Vector2(80, 70)
+
+[node name="Partido" type="Node2D"]
+script = ExtResource("1")
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(510, 545)
+
+[node name="Forma" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("Suelo")
+
+[node name="Dibujo" type="Polygon2D" parent="Suelo"]
+color = Color(0.18, 0.45, 0.27, 1)
+polygon = PackedVector2Array(-520.0, -15.0, 520.0, -15.0, 520.0, 15.0, -520.0, 15.0)
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="."]
+position = Vector2(-10, 285)
+
+[node name="Forma" type="CollisionShape2D" parent="ParedIzquierda"]
+shape = SubResource("Pared")
+
+[node name="Dibujo" type="Polygon2D" parent="ParedIzquierda"]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-10.0, -300.0, 10.0, -300.0, 10.0, 300.0, -10.0, 300.0)
+
+[node name="ParedDerecha" type="StaticBody2D" parent="."]
+position = Vector2(1030, 285)
+
+[node name="Forma" type="CollisionShape2D" parent="ParedDerecha"]
+shape = SubResource("Pared")
+
+[node name="Dibujo" type="Polygon2D" parent="ParedDerecha"]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-10.0, -300.0, 10.0, -300.0, 10.0, 300.0, -10.0, 300.0)
+
+[node name="Rampa" type="StaticBody2D" parent="."]
+position = Vector2(170, 300)
+rotation = 0.3
+
+[node name="Forma" type="CollisionShape2D" parent="Rampa"]
+shape = SubResource("Rampa")
+
+[node name="Dibujo" type="Polygon2D" parent="Rampa"]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-150.0, -7.0, 150.0, -7.0, 150.0, 7.0, -150.0, 7.0)
+
+[node name="Soporte" type="StaticBody2D" parent="."]
+position = Vector2(620, 150)
+
+[node name="Forma" type="CollisionShape2D" parent="Soporte"]
+shape = SubResource("Soporte")
+
+[node name="Dibujo" type="Polygon2D" parent="Soporte"]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-13.0, -9.0, 13.0, -9.0, 13.0, 9.0, -13.0, 9.0)
+
+[node name="Brazo" type="Line2D" parent="."]
+width = 4.0
+default_color = Color(0.64, 0.70, 0.79, 1)
+
+[node name="Valla" type="RigidBody2D" parent="."]
+position = Vector2(800, 512)
+mass = 0.3
+physics_material_override = SubResource("MaterialValla")
+
+[node name="Forma" type="CollisionShape2D" parent="Valla"]
+shape = SubResource("Valla")
+
+[node name="Dibujo" type="Polygon2D" parent="Valla"]
+color = Color(0.96, 0.70, 0.33, 1)
+polygon = PackedVector2Array(-18.0, -18.0, 18.0, -18.0, 18.0, 18.0, -18.0, 18.0)
+
+[node name="Defensa" type="RigidBody2D" parent="."]
+position = Vector2(814.8, 434.7)
+linear_damp_mode = 1
+angular_damp_mode = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Defensa"]
+shape = SubResource("Defensa")
+
+[node name="Dibujo" type="Polygon2D" parent="Defensa"]
+color = Color(0.83, 0.62, 0.93, 1)
+polygon = PackedVector2Array(-20.0, -20.0, 20.0, -20.0, 20.0, 20.0, -20.0, 20.0)
+
+[node name="Articulacion" type="PinJoint2D" parent="."]
+position = Vector2(620, 150)
+node_a = NodePath("../Soporte")
+node_b = NodePath("../Defensa")
+
+[node name="Balon" type="RigidBody2D" parent="."]
+position = Vector2(70, 244)
+physics_material_override = SubResource("MaterialBalon")
+freeze = true
+linear_damp_mode = 1
+angular_damp_mode = 1
+linear_damp = 0.05
+angular_damp = 0.05
+
+[node name="Forma" type="CollisionShape2D" parent="Balon"]
+shape = SubResource("Balon")
+
+[node name="Dibujo" type="Polygon2D" parent="Balon"]
+color = Color(0.95, 0.95, 0.95, 1)
+polygon = PackedVector2Array(16.00, 0.00, 15.22, 4.94, 12.94, 9.40, 9.40, 12.94, 4.94, 15.22, 0.00, 16.00, -4.94, 15.22, -9.40, 12.94, -12.94, 9.40, -15.22, 4.94, -16.00, 0.00, -15.22, -4.94, -12.94, -9.40, -9.40, -12.94, -4.94, -15.22, -0.00, -16.00, 4.94, -15.22, 9.40, -12.94, 12.94, -9.40, 15.22, -4.94)
+
+[node name="Porteria" type="Area2D" parent="."]
+position = Vector2(965, 495)
+
+[node name="Forma" type="CollisionShape2D" parent="Porteria"]
+shape = SubResource("Porteria")
+
+[node name="Red" type="Polygon2D" parent="Porteria"]
+color = Color(1, 1, 1, 0.15)
+polygon = PackedVector2Array(-40.0, -35.0, 40.0, -35.0, 40.0, 35.0, -40.0, 35.0)
+
+[node name="Poste" type="Polygon2D" parent="Porteria"]
+position = Vector2(-40, 0)
+color = Color(0.95, 0.95, 0.95, 1)
+polygon = PackedVector2Array(-3.0, -35.0, 3.0, -35.0, 3.0, 35.0, -3.0, 35.0)
+
+[node name="Larguero" type="Polygon2D" parent="Porteria"]
+position = Vector2(0, -35)
+color = Color(0.95, 0.95, 0.95, 1)
+polygon = PackedVector2Array(-43.0, -3.0, 43.0, -3.0, 43.0, 3.0, -43.0, 3.0)
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 28
+offset_top = 16
+theme_override_font_sizes/font_size = 30
+text = "Fútbol: marca el gol"
+
+[node name="Instrucciones" type="Label" parent="."]
+offset_left = 28
+offset_top = 59
+theme_override_font_sizes/font_size = 17
+text = "Espacio: soltar el balón · R: reiniciar. Cuela el balón en la portería cuando el defensa se aparte."
+
+[node name="Resultado" type="Label" parent="."]
+offset_left = 760
+offset_top = 360
+theme_override_font_sizes/font_size = 34
+text = ""
+
+[node name="Soltar" type="Button" parent="."]
+offset_left = 28
+offset_top = 100
+offset_right = 163
+offset_bottom = 137
+text = "Soltar balón"
+
+[node name="Reiniciar" type="Button" parent="."]
+offset_left = 175
+offset_top = 100
+offset_right = 293
+offset_bottom = 137
+text = "Reiniciar"
+
+[connection signal="pressed" from="Soltar" to="." method="_on_soltar_pressed"]
+[connection signal="pressed" from="Reiniciar" to="." method="_on_reiniciar_pressed"]
